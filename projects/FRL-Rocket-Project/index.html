@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRL New Member Project | Bennett Sasson</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <style>
+        /* FRL PROJECT PAGE */
+
+        .project-hero {
+            padding: 100px 8% 85px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 55px;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .project-hero h1 {
+            max-width: 850px;
+            font-size: clamp(42px, 6vw, 76px);
+            margin: 25px 0;
+        }
+
+        .project-hero h1 span {
+            color: var(--accent);
+        }
+
+        .project-intro {
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 55px;
+            margin-top: 50px;
+        }
+
+        .project-meta div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-meta strong {
+            font-size: 15px;
+        }
+
+        .project-meta span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .project-banner {
+            padding: 0 8%;
+            margin-top: 50px;
+        }
+
+        .project-banner img,
+        .technical-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            background: transparent;
+            border: none;
+        }
+
+        /* Main rocket image */
+        .project-banner img {
+            width: auto;
+            height: 480px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .image-placeholder {
+            min-height: 280px;
+            display: none;
+            place-items: center;
+            text-align: center;
+            padding: 30px;
+            background:
+                linear-gradient(rgba(131,184,232,.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(131,184,232,.04) 1px, transparent 1px),
+                var(--surface);
+            background-size: 25px 25px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+        }
+
+        .image-placeholder span {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .project-section {
+            padding: 85px 8%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading {
+            max-width: 750px;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -1.5px;
+            margin: 15px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .overview-card {
+            padding: 25px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .overview-card span {
+            color: var(--accent);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+        }
+
+        .overview-card h3 {
+            margin: 12px 0 8px;
+            font-size: 16px;
+        }
+
+        .overview-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .contribution {
+            padding: 80px 8%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contribution-header {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .contribution-number {
+            color: var(--accent);
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            padding-top: 9px;
+        }
+
+        .contribution-header h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            letter-spacing: -1px;
+        }
+
+        .contribution-header p {
+            color: var(--muted);
+            font-size: 13px;
+            max-width: 650px;
+            margin-top: 12px;
+        }
+
+        .contribution-content {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .technical-image {
+            min-width: 0;
+        }
+
+        .technical-image img {
+            max-height: 430px;
+        }
+
+        .image-caption {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 10px;
+        }
+
+        .technical-details h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .technical-details p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .technical-details ul {
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .technical-details li {
+            margin-bottom: 12px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .metric {
+            padding: 17px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        .metric span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .matrix {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .matrix th,
+        .matrix td {
+            padding: 13px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .matrix th {
+            color: var(--accent);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .matrix td {
+            color: var(--muted);
+        }
+
+        .matrix tr:last-child td {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .project-footer {
+            padding: 65px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .project-footer h2 {
+            font-size: 25px;
+        }
+
+        .project-footer p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .project-footer a {
+            background: var(--accent);
+            color: var(--background);
+            padding: 13px 20px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .technical-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 800px) {
+            .project-hero {
+                padding: 65px 6%;
+            }
+
+            .project-banner {
+                padding: 0 6%;
+            }
+
+            .project-section,
+            .contribution {
+                padding: 65px 6%;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contribution-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contribution-header {
+                grid-template-columns: 45px 1fr;
+                gap: 15px;
+            }
+
+            .project-meta {
+                gap: 25px;
+            }
+
+            .project-footer {
+                padding: 50px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+        <a href="../../index.html" class="logo">BS<span>.</span></a>
+
+        <nav>
+            <a href="../../index.html#about">About</a>
+            <a href="../../index.html#projects">Projects</a>
+            <a href="../../index.html#experience">Experience</a>
+            <a href="../../index.html#contact">Contact</a>
+        </nav>
+
+        <a href="../../index.html#contact" class="nav-button">
+            Get in touch ↗
+        </a>
+    </header>
+
+
+    <!-- PROJECT INTRODUCTION -->
+
+    <section class="project-hero">
+
+        <a href="../../index.html#projects" class="back-link">
+            ← Back to projects
+        </a>
+
+        <div class="eyebrow">
+            FLORIDA ROCKET LAB <span>/ UNIVERSITY OF FLORIDA</span>
+        </div>
+
+        <h1>
+            FRL New Member<br>
+            <span>Project.</span>
+        </h1>
+
+        <p class="project-intro">
+            A multidisciplinary rocket engineering project involving
+            flight performance simulation, mechanical design,
+            structural analysis, and recovery system development.
+            Contributed to the design and analysis of multiple
+            vehicle subsystems.
+        </p>
+
+        <div class="project-meta">
+            <div>
+                <strong>Florida Rocket Lab</strong>
+                <span>Organization</span>
+            </div>
+
+            <div>
+                <strong>Mechanical Engineering</strong>
+                <span>Project Focus</span>
+            </div>
+
+            <div>
+                <strong>Excel · SolidWorks</strong>
+                <span>Primary Tools</span>
+            </div>
+
+            <div>
+                <strong>Team Project</strong>
+                <span>Project Type</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN ROCKET IMAGE -->
+
+    <div class="project-banner">
+        <img
+            src="../../images/frl-rocket-assembly.png"
+            alt="Full FRL rocket SolidWorks assembly"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        >
+
+        <div class="image-placeholder">
+            <div>
+                <span>01 / VEHICLE ASSEMBLY</span>
+                Full rocket SolidWorks assembly render goes here.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section class="project-section">
+
+        <div class="section-heading">
+            <div class="section-label">01 / PROJECT OVERVIEW</div>
+            <h2>Engineering across multiple disciplines.</h2>
+            <p>
+                The project required the development and evaluation
+                of several interconnected rocket subsystems.
+                My individual contributions focused on flight
+                simulation, airbrake mechanical design, thrust
+                structure calculations, and recovery system
+                trade studies.
+            </p>
+        </div>
+
+        <div class="overview-grid">
+
+            <div class="overview-card">
+                <span>01 / SIMULATION</span>
+                <h3>Flight Performance</h3>
+                <p>
+                    Developed an Excel-based numerical simulator
+                    to predict rocket apogee and maximum dynamic pressure.
+                </p>
+            </div>
+
+            <div class="overview-card">
+                <span>02 / MECHANICAL DESIGN</span>
+                <h3>Airbrake System</h3>
+                <p>
+                    Created SolidWorks CAD and performed structural
+                    calculations for the airbrake mechanism and
+                    its attachment to the airframe.
+                </p>
+            </div>
+
+            <div class="overview-card">
+                <span>03 / STRUCTURAL ANALYSIS</span>
+                <h3>Thrust Structure</h3>
+                <p>
+                    Personally performed structural calculations
+                    evaluating potential failure modes under
+                    thrust and recovery loading.
+                </p>
+            </div>
+
+            <div class="overview-card">
+                <span>04 / SYSTEMS ENGINEERING</span>
+                <h3>Recovery Trade Studies</h3>
+                <p>
+                    Developed comparison tables and weighted
+                    decision matrices for recovery system
+                    design alternatives.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FLIGHT SIMULATION -->
+
+    <section class="contribution">
+
+        <div class="contribution-header">
+            <div class="contribution-number">02.01</div>
+
+            <div>
+                <div class="section-label">FLIGHT PERFORMANCE</div>
+                <h2>Rocket Flight Simulation</h2>
+                <p>
+                    Developed an Excel-based flight simulator using
+                    forward Euler integration to predict rocket
+                    altitude and velocity throughout powered flight
+                    and coast.
+                </p>
+            </div>
+        </div>
+
+        <div class="contribution-content">
+
+            <div class="technical-image">
+                <img
+                    src="../../images/frl-flight-simulation.png"
+                    alt="Original Excel rocket flight simulation"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="image-placeholder">
+                    <div>
+                        <span>02 / NUMERICAL SIMULATION</span>
+                        Original Excel calculator screenshot goes here.
+                    </div>
+                </div>
+
+                <p class="image-caption">
+                    Original Excel-based flight simulation.
+                </p>
+            </div>
+
+            <div class="technical-details">
+
+                <h3>Implementation</h3>
+
+                <ul>
+                    <li>Formulated the rocket's vertical equation of motion.</li>
+                    <li>Implemented forward Euler numerical integration.</li>
+                    <li>Modeled thrust, gravitational forces, and aerodynamic drag.</li>
+                    <li>Accounted for changing vehicle mass during motor burn.</li>
+                    <li>Calculated atmospheric properties and dynamic pressure throughout flight.</li>
+                </ul>
+
+                <div class="metric-grid">
+
+                    <div class="metric">
+                        <strong>2,576.11</strong>
+                        <span>Predicted apogee (m)</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>42,158.56</strong>
+                        <span>Maximum dynamic pressure (Pa)</span>
+                    </div>
+
+                </div>
+
+                <p class="technical-note">
+                    Results from the original spreadsheet simulation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AIRBRAKE DESIGN -->
+
+    <section class="contribution">
+
+        <div class="contribution-header">
+            <div class="contribution-number">02.02</div>
+
+            <div>
+                <div class="section-label">MECHANICAL DESIGN & ANALYSIS</div>
+                <h2>Airbrake Mechanical Design</h2>
+                <p>
+                    Developed SolidWorks CAD for the rack-and-pinion
+                    airbrake mechanism and personally performed
+                    structural calculations for its components
+                    and attachment to the rocket body tube.
+                </p>
+            </div>
+        </div>
+
+        <div class="contribution-content">
+
+            <div class="technical-image">
+                <img
+                    src="../../images/frl-airbrake-cad.png"
+                    alt="FRL airbrake SolidWorks CAD assembly"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="image-placeholder">
+                    <div>
+                        <span>03 / AIRBRAKE CAD</span>
+                        Airbrake SolidWorks assembly goes here.
+                    </div>
+                </div>
+
+                <p class="image-caption">
+                    Rack-and-pinion airbrake CAD assembly.
+                </p>
+            </div>
+
+            <div class="technical-details">
+
+                <h3>Mechanical Design</h3>
+
+                <ul>
+                    <li>Developed SolidWorks models and assemblies of the airbrake mechanism.</li>
+                    <li>Designed the mechanical arrangement of four sliding airbrake plates and rack-and-pinion actuation.</li>
+                    <li>Worked on implementation and attachment of the assembly to the rocket body tube.</li>
+                </ul>
+
+                <h3 style="margin-top:30px;">Structural Analysis</h3>
+
+                <ul>
+                    <li>Calculated aerodynamic loading on individual airbrake plates.</li>
+                    <li>Evaluated fin and rack pin bending stresses.</li>
+                    <li>Analyzed shaft bending and torsional stresses.</li>
+                    <li>Evaluated fastener loading and body tube attachment.</li>
+                </ul>
+
+                <div class="metric-grid">
+
+                    <div class="metric">
+                        <strong>18.8 N</strong>
+                        <span>Drag force per plate</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>75.2 N</strong>
+                        <span>Total four-plate drag force</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>3.96</strong>
+                        <span>Fin bending FoS</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>2.08</strong>
+                        <span>Rack pin bending FoS</span>
+                    </div>
+
+                </div>
+
+                <p class="technical-note">
+                    Factors of safety reflect the original design calculations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- THRUST STRUCTURE -->
+
+    <section class="contribution">
+
+        <div class="contribution-header">
+            <div class="contribution-number">02.03</div>
+
+            <div>
+                <div class="section-label">STRUCTURAL ENGINEERING</div>
+                <h2>Thrust Structure Analysis</h2>
+                <p>
+                    Personally performed structural calculations
+                    evaluating the rocket motor mount, thrust plate,
+                    motor tube, threaded retention, and adhesive
+                    connections.
+                </p>
+            </div>
+        </div>
+
+        <div class="contribution-content">
+
+            <div class="technical-image">
+                <img
+                    src="../../images/frl-thrust-structure.png"
+                    alt="Rocket thrust structure CAD"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="image-placeholder">
+                    <div>
+                        <span>04 / THRUST STRUCTURE</span>
+                        Thrust structure CAD or PDR diagram goes here.
+                    </div>
+                </div>
+
+                <p class="image-caption">
+                    Rocket motor mount and thrust structure.
+                </p>
+            </div>
+
+            <div class="technical-details">
+
+                <h3>Structural Calculations</h3>
+
+                <ul>
+                    <li>Evaluated threaded motor retainer resistance to thread stripping.</li>
+                    <li>Calculated thrust plate washer bearing stress and bolt-hole shear-out.</li>
+                    <li>Analyzed motor tube axial compression and Euler buckling.</li>
+                    <li>Evaluated adhesive shear stresses across three centering rings.</li>
+                    <li>Investigated potential adhesive strength degradation under elevated temperature conditions.</li>
+                </ul>
+
+                <div class="metric-grid">
+
+                    <div class="metric">
+                        <strong>2.14</strong>
+                        <span>Motor tube compression FoS</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>6.00</strong>
+                        <span>Motor tube buckling FoS</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>2.28</strong>
+                        <span>Thrust plate shear-out FoS</span>
+                    </div>
+
+                    <div class="metric">
+                        <strong>1.36</strong>
+                        <span>Thermally adjusted adhesive FoS</span>
+                    </div>
+
+                </div>
+
+                <p class="technical-note">
+                    The adhesive result uses an estimated 98% strength
+                    reduction at 150°C, not an experimentally verified
+                    material property.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECOVERY TRADE STUDIES -->
+
+    <section class="contribution">
+
+        <div class="contribution-header">
+            <div class="contribution-number">02.04</div>
+
+            <div>
+                <div class="section-label">SYSTEMS ENGINEERING</div>
+                <h2>Recovery System Trade Studies</h2>
+                <p>
+                    Developed engineering comparison tables and
+                    weighted decision matrices to evaluate alternative
+                    recovery ejection methods and parachute deployment
+                    architectures.
+                </p>
+            </div>
+        </div>
+
+        <div class="technical-details">
+
+            <h3>Ejection System Selection</h3>
+
+            <p>
+                Compared black powder and CO₂ ejection configurations
+                using predictability, complexity, volume and mass,
+                and potential rocket harm as evaluation criteria.
+            </p>
+
+            <table class="matrix">
+                <thead>
+                    <tr>
+                        <th>Criterion</th>
+                        <th>Weight</th>
+                        <th>Black Powder</th>
+                        <th>CO₂</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Predictability</td><td>40%</td><td>2</td><td>3</td></tr>
+                    <tr><td>Complexity</td><td>30%</td><td>3</td><td>1</td></tr>
+                    <tr><td>Volume & Mass</td><td>20%</td><td>3</td><td>2</td></tr>
+                    <tr><td>Rocket Harm</td><td>10%</td><td>2</td><td>3</td></tr>
+                    <tr><td>Weighted Score</td><td>100%</td><td>2.45</td><td>2.30</td></tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top:45px;">Deployment Architecture Selection</h3>
+
+            <p>
+                Evaluated Single Separation Dual Deploy (SSDD),
+                Dual Separation Dual Deploy (DSDD), and reefing
+                architectures.
+            </p>
+
+            <table class="matrix">
+                <thead>
+                    <tr>
+                        <th>Criterion</th>
+                        <th>Weight</th>
+                        <th>DSDD</th>
+                        <th>SSDD</th>
+                        <th>Reefing</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Recovery Reliability</td><td>50%</td><td>3</td><td>3</td><td>2</td></tr>
+                    <tr><td>Deployment Complexity</td><td>20%</td><td>2</td><td>2</td><td>1</td></tr>
+                    <tr><td>Packaging</td><td>30%</td><td>1</td><td>2</td><td>3</td></tr>
+                    <tr><td>Weighted Score</td><td>100%</td><td>2.20</td><td>2.50</td><td>2.10</td></tr>
+                </tbody>
+            </table>
+
+            <div class="metric-grid" style="max-width:600px;">
+
+                <div class="metric">
+                    <strong>2.45</strong>
+                    <span>Selected ejection method: Black powder</span>
+                </div>
+
+                <div class="metric">
+                    <strong>2.50</strong>
+                    <span>Selected deployment architecture: SSDD</span>
+                </div>
+
+            </div>
+
+            <p class="technical-note">
+                Original weighted decision matrix scores from the team PDR.
+                Individual contribution: development of the comparison
+                tables and decision matrices for these two trade studies.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="project-footer">
+
+        <div>
+            <div class="section-label">MORE PROJECTS</div>
+            <h2>Explore my engineering work.</h2>
+            <p>Mechanical design, numerical methods, and engineering analysis.</p>
+        </div>
+
+        <a href="../../index.html#projects">
+            Back to portfolio ↗
+        </a>
+
+    </footer>
+
+</body>
+</html>

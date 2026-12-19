@@ -401,8 +401,6 @@
             A multidisciplinary rocket engineering project involving
             flight performance simulation, mechanical design,
             structural analysis, and recovery system development.
-            Contributed to the design and analysis of multiple
-            vehicle subsystems.
         </p>
 
         <div class="project-meta">
@@ -458,10 +456,6 @@
             <p>
                 The project required the development and evaluation
                 of several interconnected rocket subsystems.
-                My individual contributions focused on flight
-                simulation, airbrake mechanical design, thrust
-                structure calculations, and recovery system
-                trade studies.
             </p>
         </div>
 
@@ -486,11 +480,11 @@
                 </p>
             </div>
 
-            <div class="overview-card">
+            <div class="overview-card"> 
                 <span>03 / STRUCTURAL ANALYSIS</span>
                 <h3>Thrust Structure</h3>
                 <p>
-                    Personally performed structural calculations
+                    Performed structural calculations
                     evaluating potential failure modes under
                     thrust and recovery loading.
                 </p>
@@ -524,8 +518,7 @@
                 <p>
                     Developed an Excel-based flight simulator using
                     forward Euler integration to predict rocket
-                    altitude and velocity throughout powered flight
-                    and coast.
+                    altitude and velocity throughout rocket flight.
                 </p>
             </div>
         </div>
@@ -554,12 +547,17 @@
             <div class="technical-details">
 
                 <h3>Implementation</h3>
+                
+                <p>
+                    Used Excel to create a Euler calculator to model differential 
+                    equations predicting rocket apogee. Uses one-dimensional equation 
+                    of motion for a rocket, drag equation, and equations to model 
+                    atmosphere and dynamic pressure during flight.
+                </p>
 
                 <ul>
-                    <li>Formulated the rocket's vertical equation of motion.</li>
+                    <li>Accounted for rocket’s change of mass through motor dry mass, motor wet mass and burntime.</li>
                     <li>Implemented forward Euler numerical integration.</li>
-                    <li>Modeled thrust, gravitational forces, and aerodynamic drag.</li>
-                    <li>Accounted for changing vehicle mass during motor burn.</li>
                     <li>Calculated atmospheric properties and dynamic pressure throughout flight.</li>
                 </ul>
 
@@ -600,7 +598,7 @@
                 <h2>Airbrake Mechanical Design</h2>
                 <p>
                     Developed SolidWorks CAD for the rack-and-pinion
-                    airbrake mechanism and personally performed
+                    airbrake mechanism and  performed
                     structural calculations for its components
                     and attachment to the rocket body tube.
                 </p>
@@ -624,7 +622,7 @@
                 </div>
 
                 <p class="image-caption">
-                    Rack-and-pinion airbrake CAD assembly.
+                    Full CAD assembly of airbrake mechanism.
                 </p>
             </div>
 
@@ -632,11 +630,13 @@
 
                 <h3>Mechanical Design</h3>
 
-                <ul>
-                    <li>Developed SolidWorks models and assemblies of the airbrake mechanism.</li>
-                    <li>Designed the mechanical arrangement of four sliding airbrake plates and rack-and-pinion actuation.</li>
-                    <li>Worked on implementation and attachment of the assembly to the rocket body tube.</li>
-                </ul>
+                <p>Developed airbrake system consisting of 4 airbrake fins that can be extended 
+                    outward to produce a max drag force of 75.2N. The airbrake fins are 
+                    aligned with guide grooves and deployed through a rack-and-pinion gear system. 
+                    The airbrake system is driven through a Nema17 stepper motor which interfaces 
+                    with the rocket’s avionics bay. Couplers at both ends of the airbrake connect 
+                    to the body tube of the rocket through 8 bolts.
+                </p>
 
                 <h3 style="margin-top:30px;">Structural Analysis</h3>
 
@@ -675,6 +675,44 @@
                     Factors of safety reflect the original design calculations.
                 </p>
 
+            </div>
+            
+            <div class="technical-image">
+                <img
+                    src="../../images/frl-rack-and-pinion.png"
+                    alt="FRL airbrake SolidWorks CAD assembly"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="image-placeholder">
+                    <div>
+                        <span>03 / AIRBRAKE CAD</span>
+                        Airbrake SolidWorks assembly goes here.
+                    </div>
+                </div>
+
+                <p class="image-caption">
+                    Rack-and-pinion airbrake CAD assembly.
+                </p>
+            </div>
+
+            <div class="technical-image">
+                <img
+                    src="../../images/frl-airbrake-calculations.png"
+                    alt="FRL airbrake SolidWorks CAD assembly"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="image-placeholder">
+                    <div>
+                        <span>03 / AIRBRAKE CALCS</span>
+                        Airbrake calculation goes here.
+                    </div>
+                </div>
+
+                <p class="image-caption">
+                    Excel spreadsheet of airbrake calculations.
+                </p>
             </div>
 
         </div>
@@ -726,12 +764,16 @@
 
                 <h3>Structural Calculations</h3>
 
+                <p>
+                    Structural analysis of thrust structure was carried out through excel spreadsheet calculators. 
+                </p>
+
                 <ul>
-                    <li>Evaluated threaded motor retainer resistance to thread stripping.</li>
-                    <li>Calculated thrust plate washer bearing stress and bolt-hole shear-out.</li>
-                    <li>Analyzed motor tube axial compression and Euler buckling.</li>
-                    <li>Evaluated adhesive shear stresses across three centering rings.</li>
-                    <li>Investigated potential adhesive strength degradation under elevated temperature conditions.</li>
+                    <li>Threaded motor retainer resistance to thread stripping.</li>
+                    <li>Thrust plate washer bearing stress and bolt-hole shear-out.</li>
+                    <li>Motor tube axial compression and Euler buckling.</li>
+                    <li>Adhesive shear stresses across the three centering rings.</li>
+                    <li>Potential adhesive shear strength deterioration with high temperature conditions.</li>
                 </ul>
 
                 <div class="metric-grid">
@@ -758,12 +800,25 @@
 
                 </div>
 
-                <p class="technical-note">
-                    The adhesive result uses an estimated 98% strength
-                    reduction at 150°C, not an experimentally verified
-                    material property.
-                </p>
+            </div>
 
+            <div class="technical-image">
+                <img
+                    src="../../images/frl-thrust-calculations.png"
+                    alt="Rocket thrust structure CAD"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                >
+
+                <div class="image-placeholder">
+                    <div>
+                        <span>04 / THRUST STRUCTURE</span>
+                        Thrust Calculations goes here.
+                    </div>
+                </div>
+
+                <p class="image-caption">
+                    Rocket thrust structure calculations.
+                </p>
             </div>
 
         </div>

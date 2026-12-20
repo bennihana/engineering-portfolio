@@ -80,7 +80,7 @@
         }
 
         .project-banner img {
-            width: 70%;
+            width: 40%;
             margin: 0 auto;
         }
 
@@ -399,11 +399,10 @@
         </h1>
 
         <p class="project-intro">
-            Development of a rotary inverted pendulum control system
-            involving mechanical assembly, sensor integration, and
-            feedback control implementation. Explored PID and Linear
-            Quadratic Regulator (LQR) control strategies to stabilize
-            an inherently unstable mechanical system.
+            Development of a Furuta pendulum, a freely-swinging pendulum 
+            mounted on a motor driven arm. Experimented with mechanical 
+            systems, sensor input, PID feedback control system to achieve 
+            a vertically stable pendulum arm.
         </p>
 
         <div class="project-meta">
@@ -414,7 +413,7 @@
             </div>
 
             <div>
-                <strong>Mechanical Engineering</strong>
+                <strong>Mechanical Engineering · Control Systems    </strong>
                 <span>Project Focus</span>
             </div>
 
@@ -424,7 +423,7 @@
             </div>
 
             <div>
-                <strong>PID · LQR</strong>
+                <strong>PID</strong>
                 <span>Control Methods</span>
             </div>
 
@@ -438,7 +437,7 @@
     <div class="project-banner">
 
         <img
-            src="../../images/pendulum-assembly.png"
+            src="../../images/pendulum-homepage.jpg"
             alt="Rotary inverted pendulum assembly"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
         >
@@ -477,7 +476,7 @@
                 <h3>Pendulum Assembly</h3>
                 <p>
                     Developed a rotary pendulum assembly consisting of
-                    a motor-driven arm and a freely rotating pendulum link.
+                    a motor-driven arm and a freely rotating pendulum.
                 </p>
             </div>
 
@@ -495,8 +494,7 @@
                 <span>03 / CONTROL SYSTEMS</span>
                 <h3>Feedback Control</h3>
                 <p>
-                    Explored PID and Linear Quadratic Regulator control
-                    approaches to stabilize the pendulum.
+                    Explored PID controls to stabilize the pendulum.
                 </p>
             </div>
 
@@ -529,7 +527,7 @@
             <div class="technical-image">
 
                 <img
-                    src="../../images/pendulum-hardware.png"
+                    src="../../images/pendulum-homepage.jpg"
                     alt="Rotary inverted pendulum hardware"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
                 >
@@ -551,12 +549,13 @@
 
                 <h3>System Configuration</h3>
 
-                <ul>
-                    <li>Implemented a rotary arm driven by a NEMA 17 stepper motor.</li>
-                    <li>Mounted a pendulum link at the end of the rotating arm.</li>
-                    <li>Integrated the AS5600 magnetic encoder for angular position measurement.</li>
-                    <li>Used the Arduino UNO R4 Minima as the primary controller.</li>
-                </ul>
+                <p>
+                    The rotary arm is attached at the bottom to the Nema17 stepper 
+                    motor. The rotary arm holds the AS5600 board, with a bearing at 
+                    the end to support the pendulum arm, without restricting 
+                    rotation. To interface with the AS5600 board, the pendulum arm 
+                    has a magnet friction inserted at the rotary arm joint. 
+                </p>
 
                 <div class="metric-grid">
 
@@ -613,7 +612,7 @@
             <div class="technical-image">
 
                 <img
-                    src="../../images/pendulum-control.png"
+                    src="../../images/pendulum-boards.jpg"
                     alt="Arduino and inverted pendulum control electronics"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
                 >
@@ -633,19 +632,13 @@
 
             <div class="technical-details">
 
-                <h3>Hardware Implementation</h3>
+                <h3>Electronics Implementation</h3>
 
                 <ul>
-                    <li>Used an AS5600 magnetic encoder to measure angular position.</li>
-                    <li>Processed sensor feedback using the Arduino UNO R4 Minima.</li>
-                    <li>Used a NEMA 17 stepper motor to drive the rotating arm.</li>
-                    <li>Implemented the control logic to generate corrective motor commands.</li>
+                    <li>Configured an Arduino UNO R4 Minima as the microcontroller, taking inputs through the AS5600 board and sending outputs to the DRV8825 driver and Nema17.</li>
+                    <li>Incorporated AS5600 magnetic rotary encoder to obtain pendulum arm angle. The AS5600 board detects the magnetic field of a small magnet attached to the pendulum arm with a friction insert.</li>
+                    <li>Paired a DRV8825 motor driver to control the Nema17 stepper motor. A 9 volt power source was used to power the Nema17 motor.</li>
                 </ul>
-
-                <p class="technical-note">
-                    The encoder provides angular position feedback used
-                    by the controller to determine the system's response.
-                </p>
 
             </div>
 
@@ -663,12 +656,11 @@
 
             <div>
                 <div class="section-label">CONTROL SYSTEMS</div>
-                <h2>PID & LQR Control</h2>
+                <h2>PID Control</h2>
 
                 <p>
-                    Explored feedback control strategies to stabilize
-                    the inverted pendulum and correct deviations from
-                    its upright equilibrium.
+                    Explored PID feedback control system to stabilize
+                    andn correct error to maintain upright position.
                 </p>
             </div>
         </div>
@@ -678,7 +670,7 @@
             <div class="technical-image">
 
                 <img
-                    src="../../images/pendulum-lqr.png"
+                    src="../../images/pendulum-pid.png"
                     alt="Inverted pendulum control model"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
                 >
@@ -686,26 +678,30 @@
                 <div class="image-placeholder">
                     <div>
                         <span>04 / CONTROL MODEL</span>
-                        LQR model, state-space equations, or controller
+                        PID model, state-space equations, or controller
                         implementation goes here.
                     </div>
                 </div>
 
                 <p class="image-caption">
-                    LQR controller development and implementation.
+                    PID controller development and implementation.
                 </p>
 
             </div>
 
             <div class="technical-details">
 
-                <h3>Linear Quadratic Regulator</h3>
+                <h3>Proportional-Integral-Derivative (PID) Controller</h3>
 
                 <p>
-                    Developed an LQR state-feedback controller using
-                    a gain matrix calculated for the pendulum system.
-                    The controller uses the system state to determine
-                    the corrective control response.
+                    A Proportional-Integral-Derivative (PID) controller 
+                    was implemented into the Arduino using C++. The Arduino 
+                    receives the pendulum arm angle through the AS5600 board. 
+                    The board then calculates the angle error from the upright 
+                    position, the persisting angle error, and the rate of 
+                    change of the angle error, which is then used to calculate 
+                    the necessary motor correction to maintain upward pendulum 
+                    stability.
                 </p>
 
                 <p>
@@ -731,7 +727,7 @@
                 </table>
 
                 <p class="technical-note">
-                    Feedback gains from the implemented LQR controller.
+                    Feedback gains from the implemented PID controller.
                 </p>
 
             </div>
